@@ -32,6 +32,7 @@
 from __future__ import print_function
 
 import subprocess
+import sys
 
 from .ax_error import AXError
 
@@ -183,7 +184,7 @@ def check_is_process_trusted():
     if not (AXIsProcessTrusted()):
         if (is_debug):
             print("Process is not Trusted")
-        exit(-1)
+        sys.exit(-1)
 
 def get_list_of_attributes(ax_element):
     list_of_options_result_with_error_code = AXUIElementCopyAttributeNames(ax_element,None)
