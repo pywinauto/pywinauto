@@ -24,9 +24,9 @@ folders = ['wrar351cz', 'wrar351d', 'wrar351fr']
 # translations for each language
 t = {
     'apppath' : (
-        'c:\.temp\wrar351fr\winrar.exe',
-        'c:\.temp\wrar351d\winrar.exe',
-        'c:\.temp\wrar351cz\winrar.exe'
+        r'c:\.temp\wrar351fr\winrar.exe',
+        r'c:\.temp\wrar351d\winrar.exe',
+        r'c:\.temp\wrar351cz\winrar.exe'
     ),
 
     # Buy Licence Dialog

@@ -51,7 +51,7 @@ spec_keysyms = {
     '\t': "Tab",
     '\n': "Return",  # for some reason this needs to be cr, not lf
     '\r': "Return",
-    '\e': "Escape",
+    '\\e': "Escape",
     '!': "exclam",
     '#': "numbersign",
     '%': "percent",

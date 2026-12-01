@@ -29,7 +29,7 @@
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-"""Tests for classes in controls\common_controls.py"""
+r"""Tests for classes in controls\common_controls.py"""
 from __future__ import print_function
 
 import sys
@@ -600,7 +600,7 @@ class TreeViewTestCases32(unittest.TestCase):
 
     def testGetItem(self):
         """Test the get_item method"""
-        self.assertRaises(RuntimeError, self.ctrl.get_item, "test\here\please")
+        self.assertRaises(RuntimeError, self.ctrl.get_item, r"test\here\please")
 
         self.assertRaises(IndexError, self.ctrl.get_item, r"\test\here\please")
 
