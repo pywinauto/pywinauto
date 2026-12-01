@@ -2,6 +2,7 @@ import unittest
 import os
 import sys
 import mock
+import comtypes
 
 sys.path.append("..")
 from pywinauto.windows.application import Application  # noqa: E402
@@ -405,6 +406,62 @@ if UIA_support:
             first_elem = next(iter(walker.walk(self.ctrl)))
             self.assertEqual(first_elem.name, 'Alpha')
             self.assertIsNone(walker.get_parent(self.ctrl))
+
+
+    class UIAElementInfoNonExistingElementTests(unittest.TestCase):
+
+        """Check the COMError handlers of UIAElementInfo properties
+
+        The underlying element is replaced with a mock which raises COMError
+        on every property access, as UIA does for an element that is already
+        gone (for example, after its window was closed).
+        """
+
+        def setUp(self):
+            self.COMError = comtypes.COMError
+            element = mock.MagicMock(spec=IUIA().ui_automation_client.IUIAutomationElement)
+            err = self.COMError(-2147220991, "Mocked COM error", ())
+            for prop in ("CurrentClassName", "CurrentNativeWindowHandle",
+                         "CurrentControlType", "CurrentName",
+                         "CurrentIsOffscreen", "CurrentAutomationId",
+                         "CurrentProcessId", "CurrentFrameworkId",
+                         "CurrentAccessKey", "CurrentAcceleratorKey"):
+                setattr(type(element), prop, mock.PropertyMock(side_effect=err))
+            element.GetRuntimeId.side_effect = err
+            self.elem_info = UIAElementInfo(element)
+
+        def test_class_name_of_non_existing_element(self):
+            self.assertEqual(self.elem_info.class_name, "")
+
+        def test_handle_of_non_existing_element(self):
+            self.assertIsNone(self.elem_info.handle)
+
+        def test_control_type_of_non_existing_element(self):
+            self.assertIsNone(self.elem_info.control_type)
+
+        def test_name_of_non_existing_element(self):
+            self.assertEqual(self.elem_info.name, "")
+
+        def test_visible_of_non_existing_element(self):
+            self.assertFalse(self.elem_info.visible)
+
+        def test_auto_id_of_non_existing_element(self):
+            self.assertIsNone(self.elem_info.auto_id)
+
+        def test_process_id_of_non_existing_element(self):
+            self.assertIsNone(self.elem_info.process_id)
+
+        def test_framework_id_of_non_existing_element(self):
+            self.assertIsNone(self.elem_info.framework_id)
+
+        def test_runtime_id_of_non_existing_element(self):
+            self.assertEqual(self.elem_info.runtime_id, 0)
+
+        def test_access_key_of_non_existing_element(self):
+            self.assertEqual(self.elem_info.access_key, "")
+
+        def test_accelerator_of_non_existing_element(self):
+            self.assertEqual(self.elem_info.accelerator, "")
 
 
 if __name__ == "__main__":
