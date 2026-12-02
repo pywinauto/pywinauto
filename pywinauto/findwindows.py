@@ -261,7 +261,7 @@ def find_elements(**kwargs):
                 add_to_wrp_elems(wrp_cls(elem))
             except (controls.InvalidWindowHandle,
                     controls.InvalidElement):
-                # skip invalid handles - they have dissapeared
+                # skip invalid handles - they have disappeared
                 # since the list of elements was retrieved
                 continue
         elements = findbestmatch.find_best_control_matches(best_match, wrapped_elems)

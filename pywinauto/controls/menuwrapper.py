@@ -334,7 +334,7 @@ class MenuItem(object):
         Return the properties for the item as a dict
 
         If this item opens a sub menu then call Menu.get_properties()
-        to return the list of items in the sub menu. This is avialable
+        to return the list of items in the sub menu. This is available
         under the 'menu_items' key.
         """
         props = {}

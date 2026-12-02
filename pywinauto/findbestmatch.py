@@ -482,7 +482,7 @@ def build_unique_dict(controls):
 def find_best_control_matches(search_text, controls):
     """Returns the control that is the the best match to search_text
 
-    This is slightly differnt from find_best_match in that it builds
+    This is slightly different from find_best_match in that it builds
     up the list of text items to search through using information
     from each control. So for example for there is an OK, Button
     then the following are all added to the search list:

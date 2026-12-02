@@ -126,7 +126,7 @@ class WindowSpecification(object):
     A specification for finding a window or control
 
     Windows are resolved when used.
-    You can also wait for existance or non existance of a window
+    You can also wait for existence or non existence of a window
 
     .. implicitly document some private functions
     .. automethod:: __getattribute__

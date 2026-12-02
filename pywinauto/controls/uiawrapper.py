@@ -510,7 +510,7 @@ class UIAWrapper(WinBaseWrapper, metaclass=UiaMeta):
 
     # -----------------------------------------------------------
     def get_show_state(self):
-        """Get the show state and Maximized/minimzed/restored state
+        """Get the show state and Maximized/minimized/restored state
 
         Returns values as following
 

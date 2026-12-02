@@ -284,7 +284,7 @@ class KeyAction(object):
     """
     Class that represents a single 'keyboard' action
 
-    It represents either a PAUSE action (not reallly keyboard) or a keyboard
+    It represents either a PAUSE action (not really keyboard) or a keyboard
     action (press or release or both) of a particular key.
     """
 

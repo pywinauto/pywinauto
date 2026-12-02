@@ -72,7 +72,7 @@ class XMLParsingError(RuntimeError):
 #
 # - if it is a ctypes struct then there is a __type__ field
 #   which says what kind of stuct it is
-# - If it is an image then a "_IMG" is appeded to the the element tag
+# - If it is an image then a "_IMG" is appended to the the element tag
 # - if it is a long then _LONG is appended to attribute name
 # everything else is considered a string!
 
@@ -182,7 +182,7 @@ def _escape_specials(string):
     # ensure it is unicode
     string = str(string)
 
-    # escape backslashs
+    # escape backslashes
     string = string.replace('\\', r'\\')
 
     # escape non printable characters (chars below 30)
@@ -255,7 +255,7 @@ def _xml_to_struct(element, struct_type = None):
             # set the appropriate attribute of the Struct
             setattr(struct, prop_name, val)
 
-    # reutrn the struct
+    # return the struct
     return struct
 
 

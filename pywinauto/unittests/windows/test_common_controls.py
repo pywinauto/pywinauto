@@ -1290,7 +1290,7 @@ class RebarTestCases(unittest.TestCase):
         self.assertEqual(self.ctrl.band_count(), 2)
 
     def testGetBand(self):
-        """Check that get_band() is working corectly"""
+        """Check that get_band() is working correctly"""
         self.assertRaises(IndexError, self.ctrl.get_band, 99)
         self.assertRaises(IndexError, self.ctrl.get_band, 2)
 
@@ -1386,7 +1386,7 @@ class DatetimeTestCases(unittest.TestCase):
             milliseconds=milliseconds
         )
 
-        # Retrive back the values we set
+        # Retrieve back the values we set
         test_date_time = self.ctrl.get_time()
         self.assertEqual(test_date_time.wYear, year)
         self.assertEqual(test_date_time.wMonth, month)

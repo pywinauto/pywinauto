@@ -125,18 +125,18 @@ class Win32FunctionsTestCases(unittest.TestCase):
         self.assertEqual([1, 2], [i for i in p])
 
     def testPOINTcomparision(self):
-        """Test POINT comparision operations"""
+        """Test POINT comparison operations"""
         p0 = POINT(1, 2)
         p1 = POINT(0, 2)
         self.assertNotEqual(p0, p1)
         p1.x = p0.x
         self.assertEqual(p0, p1)
 
-        # tuple comparision
+        # tuple comparison
         self.assertEqual(p0, (1, 2))
         self.assertNotEqual(p0, (0, 2))
 
-        # wrong type comparision
+        # wrong type comparison
         self.assertNotEqual(p0, 1)
 
     def test_RECT_hash(self):

@@ -265,7 +265,7 @@ ax_attributes = {
     "ZoomButton" : "AXZoomButton"
 }
 
-# This constants are not availible in pyobjc < 6.2
+# This constants are not available in pyobjc < 6.2
 kAXValueTypeIllegal = 0
 kAXValueTypeCGPoint = 1
 kAXValueTypeCGSize  = 2

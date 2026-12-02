@@ -148,7 +148,7 @@ def _GetUntranslations(win):
             untranslatedTitles.append(title)
             untranslatedIndices.append(index)
 
-    # return all the untranslated titles and thier indices
+    # return all the untranslated titles and their indices
     return untranslatedTitles, untranslatedIndices
 
 

@@ -306,7 +306,7 @@ class BaseWrapper(object, metaclass=BaseMeta):
         Only controls have a valid ID - dialogs usually have no ID assigned.
 
         The ID usually identified the control in the window - but there can
-        be duplicate ID's for example lables in a dialog may have duplicate
+        be duplicate ID's for example labels in a dialog may have duplicate
         ID's.
         """
         return self.element_info.control_id
@@ -389,7 +389,7 @@ class BaseWrapper(object, metaclass=BaseMeta):
     def client_to_screen(self, client_point):
         """Maps point from client to screen coordinates"""
         # Use a direct call to element_info.rectangle instead of self.rectangle
-        # because the latter can be overriden in one of derived wrappers
+        # because the latter can be overridden in one of derived wrappers
         # (see _treeview_element.rectangle or _listview_item.rectangle)
         rect = self.element_info.rectangle
         return (client_point[0] + rect.left, client_point[1] + rect.top)
@@ -412,7 +412,7 @@ class BaseWrapper(object, metaclass=BaseMeta):
         """
         Return the parent of this element
 
-        Note that the parent of a control is not necesarily a dialog or
+        Note that the parent of a control is not necessarily a dialog or
         other main window. A group box may be the parent of some radio
         buttons for example.
 
@@ -820,7 +820,7 @@ class BaseWrapper(object, metaclass=BaseMeta):
     #-----------------------------------------------------------
     def wait_for_idle(self):
         """Backend specific function to wait for idle state of a thread or a window"""
-        pass # do nothing by deafault
+        pass # do nothing by default
         # TODO: implement wait_for_idle for backend="uia"
 
     #-----------------------------------------------------------

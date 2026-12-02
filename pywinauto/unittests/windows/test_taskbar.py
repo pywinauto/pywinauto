@@ -76,7 +76,7 @@ _retry_interval = 0.5
 def _toggle_notification_area_icons(show_all=True, debug_img=None):
     """
     A helper function to change 'Show All Icons' settings.
-    On a succesful execution the function returns an original
+    On a successful execution the function returns an original
     state of 'Show All Icons' checkbox.
 
     The helper works only for an "English" version of Windows,
@@ -107,7 +107,7 @@ def _toggle_notification_area_icons(show_all=True, debug_img=None):
             window.AddressBandRoot.click_input()
             explorer.wait_cpu_usage_lower(threshold=2, timeout=_ready_timeout)
             window.type_keys(cmd_str, with_spaces=True, set_foreground=True)
-            # verfiy the text in the address combobox after type_keys finished
+            # verify the text in the address combobox after type_keys finished
             cmbx_spec = window.AddressBandRoot.ComboBoxEx
             if cmbx_spec.exists(timeout=_ready_timeout, retry_interval=_retry_interval):
                 texts = cmbx_spec.texts()

@@ -215,7 +215,7 @@ class UIAElementInfo(ElementInfo):
         """
         if handle_or_elem is not None:
             if isinstance(handle_or_elem, int):
-                # Create instane of UIAElementInfo from a handle
+                # Create instance of UIAElementInfo from a handle
                 self._element = IUIA().iuia.ElementFromHandle(handle_or_elem)
             elif isinstance(handle_or_elem, IUIA().ui_automation_client.IUIAutomationElement):
                 self._element = handle_or_elem

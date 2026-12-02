@@ -123,7 +123,7 @@ class MouseHook(object):
         self.is_hook = False
 
     def _ll_hdl(self, code, event_code, data_ptr):
-        """Execute when a mouse low level event has been triggerred"""
+        """Execute when a mouse low level event has been triggered"""
         try:
             # The next hook in chain must be always called
             res = windll.user32.CallNextHookEx(self.id, code, event_code, data_ptr)
