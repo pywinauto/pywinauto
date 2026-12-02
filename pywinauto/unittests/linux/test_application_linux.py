@@ -112,7 +112,7 @@ if sys.platform.startswith('linux'):
             self.app.connect(pid=self.subprocess_app.pid)
             self.app.kill()
 
-            # Unlock the subprocess explicity, otherwise
+            # Unlock the subprocess explicitly, otherwise
             # it's presented in /proc as a zombie waiting for
             # the parent process to pickup the return code
             self.subprocess_app.communicate()

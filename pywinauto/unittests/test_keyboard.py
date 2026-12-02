@@ -255,7 +255,7 @@ class SendKeysTests(unittest.TestCase):
     #        if c == received:
     #            matched += 1
     #        else:
-    #            print("expected %s, recieved %s"% (
+    #            print("expected %s, received %s"% (
     #                repr(c), repr(received)))
 
     #    self.assertEqual(matched, len(extended_chars))

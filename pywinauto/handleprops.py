@@ -272,7 +272,7 @@ def font(handle):
 
         if "MS Shell Dlg" in fontval.lfFaceName or \
            fontval.lfFaceName == "System":
-            # these are not usually the fonts actaully used in for
+            # these are not usually the fonts actually used in for
             # title bars so we need to get the default title bar font
 
             # get the title font based on the system metrics rather

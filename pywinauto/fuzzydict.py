@@ -78,7 +78,7 @@ class FuzzyDict(OrderedDict):
         Construct a new FuzzyDict instance
 
         items is an dictionary to copy items from (optional)
-        cutoff is the match ratio below which mathes should not be considered
+        cutoff is the match ratio below which matches should not be considered
         cutoff needs to be a float between 0 and 1 (where zero is no match
         and 1 is a perfect match).
         """
@@ -126,7 +126,7 @@ class FuzzyDict(OrderedDict):
 
             # we get an error here if the item to look for is not a
             # string - if it cannot be fuzzy matched and we are here
-            # this it is defintely not in the dictionary
+            # this it is definitely not in the dictionary
             try:
                 # calculate the match value
                 ratio = ratio_calc.ratio()
@@ -149,14 +149,14 @@ class FuzzyDict(OrderedDict):
             best_ratio)
 
     def __contains__(self, item):
-        """Overides OrderedDict __contains__ to use fuzzy matching"""
+        """Overrides OrderedDict __contains__ to use fuzzy matching"""
         if self._search(item, True)[0]:
             return True
         else:
             return False
 
     def __getitem__(self, lookfor):
-        """Overides OrderedDict __getitem__ to use fuzzy matching"""
+        """Overrides OrderedDict __getitem__ to use fuzzy matching"""
         matched, key, item, ratio = self._search(lookfor)
 
         if not matched:

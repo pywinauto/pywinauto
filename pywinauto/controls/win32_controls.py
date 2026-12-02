@@ -418,7 +418,7 @@ class ComboBoxWrapper(hwndwrapper.HwndWrapper):
         # Notify the parent that we have changed
         self.notify_parent(win32defines.CBN_SELCHANGE)
 
-        # simple combo boxes don't have drop downs so they do not recieve
+        # simple combo boxes don't have drop downs so they do not receive
         # this notification
         if self.has_style(win32defines.CBS_DROPDOWN):
             # Notify the parent that the drop down has closed
@@ -534,7 +534,7 @@ class ListBoxWrapper(hwndwrapper.HwndWrapper):
 
     #-----------------------------------------------------------
     def item_data(self, i):
-        """Return the item_data if any associted with the item"""
+        """Return the item_data if any associated with the item"""
         index = self._get_item_index(i)
         return self.send_message(win32defines.LB_GETITEMDATA, index)
     # Non PEP-8 alias
@@ -648,7 +648,7 @@ class ListBoxWrapper(hwndwrapper.HwndWrapper):
 
     #-----------------------------------------------------------
     def get_item_focus(self):
-        """Retrun the index of current selection in a ListBox"""
+        """Return the index of current selection in a ListBox"""
         # if it is a multiple selection dialog
         if self.has_style(win32defines.LBS_EXTENDEDSEL) or \
             self.has_style(win32defines.LBS_MULTIPLESEL):

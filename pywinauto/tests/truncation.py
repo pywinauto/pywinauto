@@ -324,7 +324,7 @@ def _ButtonTruncInfo(win):
 #==============================================================================
 def _ComboBoxTruncInfo(win):
     """Return truncation information specific to ComboBox controls"""
-    # canot wrap and never had a hotkey
+    # cannot wrap and never had a hotkey
     lineFormat = win32defines.DT_SINGLELINE | win32defines.DT_NOPREFIX
 
     if win.has_style(win32defines.CBS_DROPDOWN) or \
@@ -344,7 +344,7 @@ def _ComboBoxTruncInfo(win):
 #==============================================================================
 def _ComboLBoxTruncInfo(win):
     """Return truncation information specific to ComboLBox controls"""
-    # canot wrap and never had a hotkey
+    # cannot wrap and never had a hotkey
     lineFormat = win32defines.DT_SINGLELINE | win32defines.DT_NOPREFIX
 
     truncData = []
@@ -359,7 +359,7 @@ def _ComboLBoxTruncInfo(win):
 #==============================================================================
 def _ListBoxTruncInfo(win):
     """Return truncation information specific to ListBox controls"""
-    # canot wrap and never had a hotkey
+    # cannot wrap and never had a hotkey
     lineFormat = win32defines.DT_SINGLELINE | win32defines.DT_NOPREFIX
 
     truncData = []

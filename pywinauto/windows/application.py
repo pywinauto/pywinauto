@@ -111,7 +111,7 @@ def _resolve_from_appdata(
 
     # we need to try and get a good match for the dialog
     # this could be done by matching
-    # - number/positoin of controls
+    # - number/position of controls
     # - class
     # anything else?
 
@@ -148,7 +148,7 @@ def _resolve_from_appdata(
                 # find it in the original data
                 #print item[2]
 
-                # remove those criteria which are langauge specific
+                # remove those criteria which are language specific
                 ctrl_criterion = criteria[1]
 
                 #def has_same_id(other_ctrl):
@@ -286,7 +286,7 @@ class Application(BaseApplication):
             self.Window_ = deprecated(self.window, deprecated_name='Window_')
             self.window_ = deprecated(self.window, deprecated_name='window_')
 
-        # load the match history if a file was specifed
+        # load the match history if a file was specified
         # and it exists
         if datafilename and os.path.exists(datafilename):
             with open(datafilename, "rb") as datafile:

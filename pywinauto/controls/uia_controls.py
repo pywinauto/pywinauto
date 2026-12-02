@@ -875,7 +875,7 @@ class ListViewWrapper(uiawrapper.UIAWrapper):
 
     # -----------------------------------------------------------
     def cells(self):
-        """Return list of list of cells for any type of contol"""
+        """Return list of list of cells for any type of control"""
         row_start_index = self.__resolve_row_index(0)
         col_start_index = self.__resolve_col_index(0)
         rows = self.children(content_only=True)

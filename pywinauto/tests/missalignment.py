@@ -79,7 +79,7 @@ def MissalignmentTest(windows):
     """Run the test on the windows passed in"""
     refAlignments = {}
 
-    #find the controls alligned along each axis
+    #find the controls aligned along each axis
     for win in windows:
         if not win.ref:
             continue

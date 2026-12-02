@@ -265,7 +265,7 @@ class HwndWrapper(WinBaseWrapper, metaclass=HwndMeta):
     # -----------------------------------------------------------
     def user_data(self):
         """
-        Extra data associted with the window
+        Extra data associated with the window
 
         This value is a long value that has been associated with the window
         and rarely has useful data (or at least data that you know the use
@@ -1046,7 +1046,7 @@ class HwndWrapper(WinBaseWrapper, metaclass=HwndMeta):
 
 #    # -----------------------------------------------------------
 #    def menu_click(self, path):
-#        "Select the MenuItem specifed in path"
+#        "Select the MenuItem specified in path"
 #
 #        self.verify_actionable()
 #
@@ -1201,7 +1201,7 @@ class HwndWrapper(WinBaseWrapper, metaclass=HwndMeta):
 
     # -----------------------------------------------------------
     def get_show_state(self):
-        """Get the show state and Maximized/minimzed/restored state
+        """Get the show state and Maximized/minimized/restored state
 
         Returns a value that is a union of the following
 
