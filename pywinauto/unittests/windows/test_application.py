@@ -534,6 +534,124 @@ class ApplicationTestCases(unittest.TestCase):
         app.UntitledNotepad.wait_not('exists')
         self.assertRaises(RuntimeError, app.top_window_)
 
+    def test_top_window_wall_clock_timeout(self):
+        """Test that top_window() stops after wall-clock window_find_timeout"""
+        Timings.window_find_timeout = 5.0
+        Timings.window_find_retry = 0.09
+        app = Application(backend='win32')
+        app.process = 12345
+
+        clock = [100.0]
+        sleeps = []
+
+        def fake_timestamp():
+            return clock[0]
+
+        def fake_sleep(duration):
+            sleeps.append(duration)
+            clock[0] += duration
+
+        def slow_find_elements(**kwargs):
+            clock[0] += 3.0
+            return []
+
+        with mock.patch('pywinauto.timings.timestamp', side_effect=fake_timestamp), \
+             mock.patch('pywinauto.base_application.time.sleep', side_effect=fake_sleep), \
+             mock.patch('pywinauto.findwindows.find_elements', side_effect=slow_find_elements) as mock_find:
+            with self.assertRaises(RuntimeError) as ctx:
+                app.top_window()
+
+        self.assertEqual(str(ctx.exception), "No windows for that process could be found")
+        self.assertEqual(mock_find.call_count, 2)
+        self.assertEqual(sleeps, [0.09])
+
+    def test_top_window_single_slow_call_exceeds_timeout(self):
+        """Test that a single slow find_elements() exceeding timeout exits without sleeping"""
+        Timings.window_find_timeout = 5.0
+        Timings.window_find_retry = 0.09
+        app = Application(backend='win32')
+        app.process = 12345
+
+        clock = [10.0]
+
+        def slow_find_elements(**kwargs):
+            clock[0] += 6.0
+            return []
+
+        with mock.patch('pywinauto.timings.timestamp', side_effect=lambda: clock[0]), \
+             mock.patch('pywinauto.base_application.time.sleep') as mock_sleep, \
+             mock.patch('pywinauto.findwindows.find_elements', side_effect=slow_find_elements) as mock_find:
+            with self.assertRaises(RuntimeError) as ctx:
+                app.top_window()
+
+        self.assertEqual(str(ctx.exception), "No windows for that process could be found")
+        self.assertEqual(mock_find.call_count, 1)
+        mock_sleep.assert_not_called()
+
+    def test_top_window_zero_timeout(self):
+        """Test that top_window() still attempts once when window_find_timeout is 0"""
+        Timings.window_find_timeout = 0
+        Timings.window_find_retry = 0.09
+        app = Application(backend='win32')
+        app.process = 12345
+
+        with mock.patch('pywinauto.timings.timestamp', return_value=50.0), \
+             mock.patch('pywinauto.base_application.time.sleep') as mock_sleep, \
+             mock.patch('pywinauto.findwindows.find_elements', return_value=[]) as mock_find:
+            with self.assertRaises(RuntimeError) as ctx:
+                app.top_window()
+
+        self.assertEqual(str(ctx.exception), "No windows for that process could be found")
+        self.assertEqual(mock_find.call_count, 1)
+        mock_sleep.assert_not_called()
+
+        elem = mock.Mock(handle=4321, name='MainWindow')
+        with mock.patch('pywinauto.timings.timestamp', return_value=50.0), \
+             mock.patch('pywinauto.base_application.time.sleep') as mock_sleep, \
+             mock.patch('pywinauto.findwindows.find_elements', return_value=[elem]) as mock_find:
+            spec = app.top_window()
+
+        self.assertEqual(mock_find.call_count, 1)
+        mock_sleep.assert_not_called()
+        self.assertIsInstance(spec, WindowSpecification)
+        self.assertEqual(spec.criteria[0]['handle'], 4321)
+
+    def test_top_window_retries_and_clamps_final_sleep(self):
+        """Test that top_window() clamps sleep to remaining timeout and returns when found"""
+        Timings.window_find_timeout = 0.15
+        Timings.window_find_retry = 0.1
+        app = Application(backend='win32')
+        app.process = 12345
+
+        clock = [0.0]
+        sleeps = []
+        elem = mock.Mock(handle=9876, name='ReadyWindow')
+        attempts = [0]
+
+        def fake_sleep(duration):
+            sleeps.append(duration)
+            clock[0] += duration
+
+        def fake_find_elements(**kwargs):
+            attempts[0] += 1
+            if attempts[0] == 1:
+                clock[0] += 0.02
+                return []
+            if attempts[0] == 2:
+                return []
+            return [elem]
+
+        with mock.patch('pywinauto.timings.timestamp', side_effect=lambda: clock[0]), \
+             mock.patch('pywinauto.base_application.time.sleep', side_effect=fake_sleep), \
+             mock.patch('pywinauto.findwindows.find_elements', side_effect=fake_find_elements):
+            spec = app.top_window()
+
+        self.assertEqual(attempts[0], 3)
+        self.assertEqual(len(sleeps), 2)
+        self.assertAlmostEqual(sleeps[0], 0.1)
+        self.assertAlmostEqual(sleeps[1], 0.03)
+        self.assertEqual(spec.criteria[0]['handle'], 9876)
+
     def test_active_window(self):
         """Test that active_() works correctly"""
         app = Application(backend='win32')

@@ -898,16 +898,16 @@ class BaseApplication(object):
             raise AppNotConnected("Please use start or connect before trying "
                                   "anything else")
 
-        timeout = Timings.window_find_timeout
-        while timeout >= 0:
+        end_time = timings.timestamp() + Timings.window_find_timeout
+        while True:
             windows = findwindows.find_elements(pid=self.process,
                                                 backend=self.backend.name)
             if windows:
                 break
-            time.sleep(Timings.window_find_retry)
-            timeout -= Timings.window_find_retry
-        else:
-            raise RuntimeError("No windows for that process could be found")
+            remaining = end_time - timings.timestamp()
+            if remaining <= 0:
+                raise RuntimeError("No windows for that process could be found")
+            time.sleep(min(Timings.window_find_retry, remaining))
 
         criteria = {}
         criteria['backend'] = self.backend.name
