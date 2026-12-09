@@ -242,7 +242,7 @@ class TimeConfig(object):
                 self._timings[setting] = \
                     min(1, self._timings[setting])
 
-            if "_wait" in setting:
+            elif "_wait" in setting:
                 self._timings[setting] = self._timings[setting] / 2
 
             elif setting.endswith("_retry"):
