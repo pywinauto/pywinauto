@@ -489,6 +489,19 @@ class ApplicationTestCases(unittest.TestCase):
 
         app_conn.UntitledNotepad.menu_select('File->Exit')
 
+    def test_connect_criteria_with_timings(self):
+        """Test that connect() doesn't pass timeout and retry_interval to the window search"""
+        element = mock.Mock(process_id=os.getpid())
+        with mock.patch.object(findwindows, 'find_element', return_value=element) as find_element:
+            app = Application(backend='win32').connect(name="Some Window", timeout=1, retry_interval=0.1)
+            self.assertEqual(app.process, os.getpid())
+            find_element.assert_called_once_with(name="Some Window", backend='win32')
+
+            find_element.reset_mock()
+            app = Application(backend='win32').connect(name="Some Window", retry_interval=0.1)
+            self.assertEqual(app.process, os.getpid())
+            find_element.assert_called_once_with(name="Some Window", backend='win32')
+
     def test_connect_raises(self):
         """Test that connect_() raises with invalid input"""
         # try an argument that does not exist
