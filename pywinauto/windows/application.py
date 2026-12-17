@@ -306,6 +306,7 @@ class Application(BaseApplication):
         :param handle: a window handle of the target
         :param path: a path used to launch the target
         :param timeout: a timeout for process start (relevant if path is specified)
+        :param retry_interval: a time to wait between attempts while waiting for the target
 
         .. seealso::
 
@@ -360,6 +361,8 @@ class Application(BaseApplication):
 
         elif kwargs:
             kwargs['backend'] = self.backend.name
+            # retry_interval is a timing argument, not a window search criterion
+            kwargs.pop('retry_interval', None)
             # XXX: vryabov
             # if 'found_index' not in kwargs:
             #     kwargs['found_index'] = 0
