@@ -37,9 +37,11 @@ import time
 import subprocess
 import shlex
 
+from .. import findbestmatch
+from .. import findwindows
 from ..backend import registry
 from ..base_application import AppStartError, ProcessNotFoundError, AppNotConnected, BaseApplication
-from ..timings import Timings  # noqa: E402
+from ..timings import Timings, wait_until_passes  # noqa: E402
 
 
 class Application(BaseApplication):
@@ -97,6 +99,14 @@ class Application(BaseApplication):
            are also can be used instead of **pid** or **path**
         """
         connected = False
+        timeout = Timings.app_connect_timeout
+        retry_interval = Timings.app_connect_retry
+        has_timeout = 'timeout' in kwargs and kwargs['timeout'] is not None
+        if has_timeout:
+            timeout = kwargs['timeout']
+        if 'retry_interval' in kwargs and kwargs['retry_interval'] is not None:
+            retry_interval = kwargs['retry_interval']
+
         if 'pid' in kwargs:
             self.process = kwargs['pid']
             assert_valid_process(self.process)
@@ -115,10 +125,23 @@ class Application(BaseApplication):
                     self.process = int(proc_id)
                     connected = True
                     break
+        elif kwargs:
+            kwargs.pop('timeout', None)
+            kwargs.pop('retry_interval', None)
+            kwargs['backend'] = self.backend.name
+            if has_timeout:
+                self.process = wait_until_passes(
+                    timeout, retry_interval, findwindows.find_element,
+                    exceptions=(findwindows.ElementNotFoundError, findbestmatch.MatchError),
+                    *(), **kwargs
+                ).process_id
+            else:
+                self.process = findwindows.find_element(**kwargs).process_id
+            connected = True
 
         if not connected:
             raise RuntimeError(
-                "You must specify process or handle")
+                "You must specify some of process, path or window search criteria.")
 
     def cpu_usage(self, interval=None):
         """Return CPU usage percent during specified number of seconds"""

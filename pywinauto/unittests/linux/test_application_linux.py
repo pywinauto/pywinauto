@@ -8,6 +8,8 @@ import time
 sys.path.append("..")
 from pywinauto.application import WindowSpecification  # noqa: E402
 if sys.platform.startswith('linux'):
+    from pywinauto import findbestmatch  # noqa: E402
+    from pywinauto import findwindows  # noqa: E402
     from pywinauto.controls import atspiwrapper  # register atspi backend
     from pywinauto.linux.application import Application  # noqa: E402
     from pywinauto.linux.application import AppStartError  # noqa: E402
@@ -78,6 +80,27 @@ if sys.platform.startswith('linux'):
             time.sleep(1)
             self.app.connect(path=_test_app())
             self.assertEqual(self.app.process, self.subprocess_app.pid)
+
+        def test_connect_by_best_match(self):
+            """Create an application via subprocess then connect it by best_match criteria"""
+            self.subprocess_app = subprocess.Popen(_test_app().split(), stdout=subprocess.PIPE, shell=False)
+            time.sleep(1)
+            self.app.connect(best_match=app_name)
+            self.assertEqual(self.app.process, self.subprocess_app.pid)
+
+        def test_connect_by_title(self):
+            """Create an application via subprocess then connect it by the renamed title keyword"""
+            self.subprocess_app = subprocess.Popen(_test_app().split(), stdout=subprocess.PIPE, shell=False)
+            time.sleep(1)
+            self.app.connect(title=app_name)
+            self.assertEqual(self.app.process, self.subprocess_app.pid)
+
+        def test_connect_by_search_criteria_not_found(self):
+            """Verify connect propagates find_element errors when no window matches"""
+            self.assertRaises(findbestmatch.MatchError, self.app.connect,
+                              best_match="NonExistingPyWinautoWindow")
+            self.assertRaises(findwindows.ElementNotFoundError, self.app.connect,
+                              title="NonExistingPyWinautoWindow")
 
         def test_cpu_usage(self):
             self.app.start(_test_app())
